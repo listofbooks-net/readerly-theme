@@ -51,7 +51,7 @@ The theme folder is mounted read-only, so edits show up on reload. `tools/wp-dev
 
 ## Checks
 
-CI is `.github/workflows/ci.yml`, run as GitHub Actions on self-hosted runner-up machines for pull requests and pushes to `main`. Push the branch, then read the result with `gh pr checks` and any failure with `gh run view --log-failed`. To check locally, run the commands each job runs, for example:
+CI is `.github/workflows/ci.yml`, run on GitHub-hosted runners (free for this public repository) for pull requests and pushes to `main`. Push the branch, then read the result with `gh pr checks` and any failure with `gh run view --log-failed`. To check locally, run the commands each job runs, for example:
 
 ```sh
 node tools/build-tokens.mjs --check

@@ -1,6 +1,6 @@
 name: CI
 
-# Runs as GitHub Actions on self-hosted runner-up machines (runs-on: linux-x64).
+# Runs on GitHub-hosted runners: free for a public repository, and a stranger's pull request never reaches the self-hosted runner-up machines.
 # Read results with `gh pr checks` and failures with `gh run view --log-failed`.
 
 on:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   tokens:
     name: Design tokens are up to date
-    runs-on: linux-x64
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
 
   theme-json:
     name: theme.json and style variations match the WordPress schema
-    runs-on: linux-x64
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +42,7 @@ jobs:
 
   php-lint:
     name: PHP syntax (${{ matrix.php }})
-    runs-on: linux-x64
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -65,7 +65,7 @@ jobs:
 
   hugo:
     name: Hugo theme on the minimum Hugo version and the latest
-    runs-on: linux-x64
+    runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -90,7 +90,7 @@ jobs:
 
   ghost:
     name: Ghost theme (GScan, demo, markup and browser checks)
-    runs-on: linux-x64
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       GHOST_NETWORK: readerly-ghost-ci
